@@ -1,0 +1,28 @@
+# Quartz 5 設定：只寫跟預設不同的地方，其餘沿用 Quartz 預設值
+extends: default
+configuration:
+  pageTitle: CKC102 DevOps 學習歷程
+  locale: zh-TW
+  # 網站網址：https://littlenuggets4427.github.io/ckc102-depops
+  baseUrl: littlenuggets4427.github.io/ckc102-depops
+  ignorePatterns:
+    - private
+    - templates
+    - .obsidian
+  theme:
+    typography:
+      header: Noto Sans TC
+      body: Noto Sans TC
+      code: IBM Plex Mono
+plugins:
+  # 在文章標題下方顯示標籤
+  - source: "@quartz-community/tag-list"
+    enabled: true
+  # 首頁可用的「最近文章」元件
+  - source: "@quartz-community/recent-notes"
+    enabled: true
+  - source: "@quartz-community/footer"
+    enabled: true
+    options:
+      links:
+        GitHub: https://github.com/littlenuggets4427/ckc102-depops

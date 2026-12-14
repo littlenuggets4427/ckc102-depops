@@ -1,0 +1,12 @@
+# Obsidian 個人介面狀態（不用上傳）
+.obsidian/workspace.json
+.obsidian/workspace-mobile.json
+.obsidian/cache
+.trash/
+
+# 不想公開的資料夾
+private/
+
+# 系統檔
+.DS_Store
+Thumbs.db
