@@ -1,0 +1,29 @@
+/* 左側檔案清單的中文註解（由 Claude 產生） */
+.nav-folder-title-content::after, .nav-file-title-content::after { color: var(--text-muted); font-size: 0.85em; margin-left: 0.5em; }
+.nav-folder-title[data-path="_setup"] .nav-folder-title-content::after { content: "暫存・可刪除"; }
+.nav-folder-title[data-path="匯出"] .nav-folder-title-content::after { content: "交作業 PDF"; }
+.nav-folder-title[data-path="content"] .nav-folder-title-content::after { content: "網站內容"; }
+.nav-folder-title[data-path="content/posts"] .nav-folder-title-content::after { content: "✍️ 我的文章"; }
+.nav-folder-title[data-path="content/wiki"] .nav-folder-title-content::after { content: "名詞解釋・AI 維護"; }
+.nav-folder-title[data-path="content/attachments"] .nav-folder-title-content::after { content: "文章圖片"; }
+.nav-folder-title[data-path="raw"] .nav-folder-title-content::after { content: "草稿・不上網站"; }
+.nav-folder-title[data-path="raw/截圖"] .nav-folder-title-content::after { content: "操作截圖"; }
+.nav-folder-title[data-path="templates"] .nav-folder-title-content::after { content: "文章範本"; }
+.nav-file-title[data-path="00 從這裡開始.md"] .nav-file-title-content::after { content: "使用說明"; }
+.nav-file-title[data-path="CLAUDE.md"] .nav-file-title-content::after { content: "AI 規則"; }
+.nav-file-title[data-path="log.md"] .nav-file-title-content::after { content: "整理紀錄"; }
+.nav-file-title[data-path="README.md"] .nav-file-title-content::after { content: "GitHub 簡介"; }
+.nav-file-title[data-path="content/index.md"] .nav-file-title-content::after { content: "網站首頁"; }
+.nav-file-title[data-path="匯出/CKC102 DevOps 學習部落格.md"] .nav-file-title-content::after { content: "匯出這篇交作業"; }
+.nav-file-title[data-path="templates/文章範本.md"] .nav-file-title-content::after { content: "新文章格式"; }
+.nav-file-title[data-path="raw/截圖/操作截圖紀錄.md"] .nav-file-title-content::after { content: "截圖說明"; }
+/* 重點資料夾加粗 */
+.nav-folder-title[data-path="content/posts"] .nav-folder-title-content, .nav-folder-title[data-path="匯出"] .nav-folder-title-content, .nav-folder-title[data-path="raw"] .nav-folder-title-content { font-weight: 600; }
+/* 暫存資料夾淡化 */
+.nav-folder-title[data-path="_setup"] { opacity: 0.45; }
+.nav-folder-title[data-path="新手教室"] .nav-folder-title-content::after { content: "🎓 名詞教學・從這裡學"; }
+.nav-file-title[data-path="新手教室/00 新手教室目錄.md"] .nav-file-title-content::after { content: "先看這篇"; }
+.nav-file-title[data-path="新手教室/11 名詞小字典.md"] .nav-file-title-content::after { content: "查不懂的詞"; }
+.nav-file-title[data-path="新手教室/12 我的每日流程.md"] .nav-file-title-content::after { content: "每次照著做"; }
+.nav-folder-title[data-path="新手教室"] .nav-folder-title-content { font-weight: 600; }
+.nav-folder-title[data-path="private"] .nav-folder-title-content::after { content: "私人・不上傳"; }
