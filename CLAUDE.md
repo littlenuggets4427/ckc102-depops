@@ -32,7 +32,8 @@ draft: false           # true 就不會發佈
 ## 標籤規則
 
 - 一律小寫英文或中文，多個字用 `-` 連接，例如 `devops/ci-cd`。
-- 大類固定：`devops`、`network`、`linux`、`cloud`、`學習筆記`、`心得`。新增大類前先問我。
+- 大類固定：`devops`、`network`、`linux`、`cloud`、`工具`、`學習筆記`、`心得`。新增大類前先問我。
+- 目前使用中的標籤：`devops/概念`、`devops/git`、`devops/github`、`devops/docker`、`devops/ci-cd`、`工具/obsidian`、`工具/部落格`、`network/cisco`、`wiki`（概念頁）、`新手教室`、`學習筆記`。
 - 每篇 2～5 個標籤。發現同義標籤（例如 `k8s` 和 `kubernetes`）要統一，並在 log.md 記錄。
 
 ## 連結規則
@@ -64,3 +65,10 @@ draft: false           # true 就不會發佈
 
 - 繁體中文（台灣用語），技術名詞保留英文。
 - 指令一律放進程式碼區塊，並註明在哪裡執行（例如 PowerShell、Linux VM）。
+
+## 去重複規則（2026-12-15 整理後）
+
+- **每個概念只寫一份**，放在 `content/wiki/`。`新手教室/` 的課程用 `![[概念頁]]` 嵌入，只另外放小測驗和操作說明，不要重寫概念內容。
+- 新增概念頁時：一句話、生活比喻、重點、在我的部落格、相關概念、相關文章。並同步更新 `content/index.md` 主題地圖、`新手教室/11 名詞小字典`、`匯出/CKC102 DevOps 學習部落格`。
+- 公開頁面（`content/`）不要連到 `新手教室/`、`raw/`、`private/`，網站上會變成斷鏈。
+- `private/` 的內容不能放進 `content/` 或 `匯出/`。

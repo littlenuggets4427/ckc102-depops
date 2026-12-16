@@ -27,3 +27,5 @@
 .nav-file-title[data-path="新手教室/12 我的每日流程.md"] .nav-file-title-content::after { content: "每次照著做"; }
 .nav-folder-title[data-path="新手教室"] .nav-folder-title-content { font-weight: 600; }
 .nav-folder-title[data-path="private"] .nav-folder-title-content::after { content: "私人・不上傳"; }
+.nav-folder-title[data-path="private/Cisco"] .nav-folder-title-content::after { content: "🔒 Cisco 筆記・只在電腦"; }
+.nav-folder-title[data-path="private"] .nav-folder-title-content { opacity: 0.85; }

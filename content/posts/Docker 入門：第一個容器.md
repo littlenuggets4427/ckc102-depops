@@ -26,4 +26,4 @@ docker ps
 
 ## 下一步
 
-把映像檔的建置放進 [[CI-CD|CI/CD]] 流程，每次 push 就自動 build。
+把映像檔的建置放進 [[CI-CD|CI/CD]] 流程，由 [[GitHub Actions]] 在每次 push 時自動 build。

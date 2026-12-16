@@ -12,8 +12,22 @@ description: 網工班 DevOps 課程的學習筆記與心得
 
 ## 主題地圖
 
-- **DevOps 工具**：[[Docker]]、[[Git]]、[[CI-CD|CI/CD]]
-- **部落格怎麼運作**：[[Quartz]]、[[GitHub Pages]]、[[LLM Wiki]]
+**DevOps 概念**
+- [[DevOps]]：開發與維運一起合作
+- [[CI-CD|CI/CD]]：自動建置、自動部署
+
+**版本控制**
+- [[Git]]：記錄每一次修改
+- [[Commit 與 Push]]：存節點、推上 GitHub
+- [[GitHub]]：雲端倉庫
+- [[GitHub Actions]]：自動化機器人
+- [[GitHub Pages]]：免費網站
+
+**容器**
+- [[Docker]]
+
+**寫作工具**
+- [[Obsidian]]・[[Markdown]]・[[Quartz]]・[[LLM Wiki]]
 
 ## 依標籤瀏覽
 
