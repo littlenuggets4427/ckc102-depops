@@ -24,3 +24,4 @@ description: GitHub 提供的免費靜態網站空間。
 
 ## 相關文章
 - [[用 Obsidian + Quartz 架設學習部落格]]
+- [[從 Git 到自動部署：12-16 上課筆記]]

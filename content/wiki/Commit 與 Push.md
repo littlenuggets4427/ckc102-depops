@@ -35,3 +35,6 @@ description: commit 是拍一張快照（產生節點），push 是把快照上�
 
 ## 相關概念
 [[Git]]・[[GitHub]]・[[GitHub Actions]]
+
+## 相關文章
+- [[從 Git 到自動部署：12-16 上課筆記]]

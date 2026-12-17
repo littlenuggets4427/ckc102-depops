@@ -28,3 +28,6 @@ description: GitHub 上的自動化機器人：發生某件事（例如 push）�
 
 ## 相關概念
 [[CI-CD|CI/CD]]・[[GitHub Pages]]・[[Quartz]]・[[DevOps]]
+
+## 相關文章
+- [[從 Git 到自動部署：12-16 上課筆記]]

@@ -32,3 +32,6 @@ description: 存放 Git 快照的網站，也提供自動化（Actions）和免�
 
 ## 相關概念
 [[Git]]・[[Commit 與 Push]]・[[GitHub Actions]]・[[GitHub Pages]]
+
+## 相關文章
+- [[從 Git 到自動部署：12-16 上課筆記]]
