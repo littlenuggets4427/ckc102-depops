@@ -1,8 +1,9 @@
 {
   "showRibbon": true,
-  "accentColor": "",
+  "accentColor": "#4f8fe0",
   "theme": "obsidian",
   "enabledCssSnippets": [
-    "folder-labels"
+    "folder-labels",
+    "beautify"
   ]
 }

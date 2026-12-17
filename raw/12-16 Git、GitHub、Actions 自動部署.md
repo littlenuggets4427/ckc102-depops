@@ -112,3 +112,65 @@ branch 用完不收，之後會越開越多，分不清哪條還在用。
 5. 全部通過，部落格就會新增成功；有一站失敗，網站維持原樣
 
 從頭串起來：`git init` 建倉庫 → `.gitignore` 排除不想上傳的東西 → 寫程式 → add → commit（越來越多節點）→ 寫錯用 revert 退回 → 加上遠端位置、push 備份 → 別人或網頁改過就 fetch / pull 同步 → yaml 檔讓 Actions 自動部署 → 大修改用 branch → PR → merge。
+
+## 9. 不小心把重要資訊 commit 上去了怎麼辦
+
+> [!danger] 最重要的觀念
+> 金鑰、密碼、token 一旦 **push 到公開的 repo**，就要當作**已經外洩**。網路上有程式專門在掃 GitHub 找金鑰，幾分鐘內就可能被抓走。
+> 而且**刪掉檔案再 commit 一次不夠**：舊的 commit 還留在歷史紀錄裡，別人點開那一筆一樣看得到。
+
+### 先看自己在哪個階段
+
+| 狀況                     | 有沒有外洩      | 怎麼處理                                |
+| ---------------------- | ---------- | ----------------------------------- |
+| 只有 `git add`，還沒 commit | 沒有         | `git restore --staged 檔案`，把它從暫存區拿出來 |
+| 已經 commit，還沒 push      | 沒有（只在自己電腦） | 撤銷那次 commit，見下方 A                   |
+| 已經 push 到 GitHub       | **當作已外洩**  | 照下方 B 的順序處理                         |
+
+### A. commit 了但還沒 push
+
+```powershell
+git reset --soft HEAD~1     # 撤銷最後一次 commit，檔案和修改都還在
+git restore --staged 檔案   # 把機密檔案從暫存區拿出來
+```
+
+接著把機密檔案的檔名寫進 `.gitignore`（或移到 `private/`），再重新 add、commit、push。
+
+### B. 已經 push 到 GitHub：照這個順序
+
+**① 馬上讓金鑰失效（最優先）**
+到發金鑰的地方把它**撤銷／刪除**，再重新產生一把新的：
+- GitHub token：Settings → Developer settings → Personal access tokens → 刪除
+- AWS 存取金鑰：IAM → 使用者 → 安全憑證 → 停用並刪除那把 Access key
+- 其他服務：到該服務的設定頁撤銷
+
+舊金鑰失效之後，就算被別人看到也沒用了。**這一步比清理 git 紀錄更重要**，先做這個。
+
+**② 檢查有沒有被盜用**
+看帳單、登入紀錄或操作紀錄有沒有異常，例如 AWS 突然多開了不認識的機器。
+
+**③ 從目前的檔案移除，並防止再犯**
+刪掉檔案裡的機密，或把檔案移出 repo、加進 `.gitignore`，然後 commit、push。這一步只是讓「最新版」看不到，歷史紀錄裡還在。
+
+**④ 有必要的話，從歷史紀錄裡清掉**
+用 `git filter-repo` 改寫整個歷史，把那個檔案從每一筆 commit 中拿掉，再強制推送：
+
+```bash
+git-filter-repo --sensitive-data-removal --invert-paths --path 機密檔案的路徑
+git push --force
+```
+
+要注意：
+- 改寫歷史會讓 commit 編號全部改變，**別人已經 clone 下去的那份清不掉**
+- GitHub 上的快取畫面，要另外聯絡 GitHub Support 才能清除
+- 所以 ④ 只是補救，**真正保護你的是 ①**
+
+**⑤ 如果是個人資料（不是金鑰）**
+個資沒辦法「撤銷」，只能盡快做 ③、④，必要時先把 repo 改成 Private。
+
+### 預防：不要讓它發生
+
+- 金鑰放在 `.env` 這類檔案，並把 `.env` 寫進 `.gitignore`
+- 不想公開的筆記放 `private/`（已被 `.gitignore` 排除）
+- `git add -A` 之前先 `git status`，看清楚綠色清單裡有沒有不該上傳的東西
+- 我的 repo 是 **Public**，任何人都看得到每一筆歷史紀錄

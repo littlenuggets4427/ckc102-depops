@@ -7,6 +7,8 @@ description: 從某個節點分出一條平行的線，在上面修改不會影�
 
 **一句話**：branch（分支）是從某個節點**分出一條平行的線**。在分支上怎麼改都不會影響 main，確定沒問題再**合併（merge）**回 main。
 
+![[插圖 分支 PR 合併.png]]
+
 ## 生活比喻 🎮 遊戲存檔欄位
 [[Git]] 像遊戲存檔。branch 就是**另開一個存檔欄位**：
 
@@ -80,7 +82,7 @@ PR 的意思是「**請把我這條分支拉進 main**」。流程：push 分支
 4. 卡住的地方：還在 update-about 上就打 `git pull`，所以 main 沒更新，`git branch -d` 也失敗。解法是先 `git switch main`，再 `git pull`、`git branch -d update-about`
 
 ## 相關概念
-[[Git]]・[[Commit 與 Push]]・[[GitHub]]・[[GitHub Actions]]・[[CI-CD|CI/CD]]
+[[小組協作與 PR]]・[[Git]]・[[Commit 與 Push]]・[[GitHub]]・[[GitHub Actions]]・[[CI-CD|CI/CD]]
 
 ## 相關文章
 - [[從 Git 到自動部署：12-16 上課筆記]]

@@ -7,6 +7,8 @@ description: GitHub 上的自動化機器人：發生某件事（例如 push）�
 
 **一句話**：GitHub Actions 是 [[GitHub]] 上的**自動化機器人**：一 push，它就自動執行寫好的工作。
 
+![[插圖 CICD 流程.png]]
+
 ## 生活比喻 🤖
 餐廳的自動化廚房：客人一點餐（push），廚房就自動備料（build）、出餐（deploy）。
 
@@ -27,7 +29,8 @@ description: GitHub 上的自動化機器人：發生某件事（例如 push）�
 > 第一次部署時 build 成功、deploy 失敗，原因是 GitHub Pages 還沒開啟。到 Settings → Pages 把 Source 改成 GitHub Actions，再按 Re-run 就成功了。
 
 ## 相關概念
-[[CI-CD|CI/CD]]・[[GitHub Pages]]・[[Quartz]]・[[DevOps]]
+[[CI-CD|CI/CD]]・[[GitHub Pages]]・[[Quartz]]・[[DevOps]]・[[Docker]]
 
 ## 相關文章
 - [[從 Git 到自動部署：12-16 上課筆記]]
+- [[容器化入門：12-17 上課筆記]]

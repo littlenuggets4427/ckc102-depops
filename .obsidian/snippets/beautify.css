@@ -1,0 +1,154 @@
+/* =========================================================
+   CKC102 筆記美化（由 Claude 產生）
+   設定 → 外觀 → CSS 片段 → 打開「beautify」
+   不想要了就關掉，筆記內容不受影響
+   ========================================================= */
+
+body {
+  --ckc-accent: #4f8fe0;   /* 原本橘色 #e0703c，改藍色比較好讀 */
+  --ckc-blue: #8b7cf6;
+  --ckc-green: #2fa57d;
+  --ckc-soft: rgba(79, 143, 224, 0.12);
+  --ckc-line: rgba(127, 127, 127, 0.22);
+  --ckc-radius: 12px;
+}
+
+/* ---------- 閱讀寬度與字距 ---------- */
+.markdown-preview-view, .markdown-source-view.mod-cm6 .cm-content {
+  line-height: 1.75;
+  letter-spacing: 0.01em;
+}
+
+/* ---------- 標題 ---------- */
+.markdown-rendered h1, .HyperMD-header-1 {
+  font-weight: 800;
+  padding-bottom: 0.35em;
+  border-bottom: 3px solid transparent;
+  border-image: linear-gradient(90deg, var(--ckc-accent), var(--ckc-blue) 60%, transparent) 1;
+}
+.markdown-rendered h2, .HyperMD-header-2 {
+  font-weight: 700;
+  padding-left: 0.6em;
+  border-left: 5px solid var(--ckc-accent);
+  margin-top: 1.6em;
+}
+.markdown-rendered h3, .HyperMD-header-3 { color: var(--ckc-blue); font-weight: 700; }
+.markdown-rendered h4, .HyperMD-header-4 { color: var(--ckc-green); }
+
+/* ---------- 粗體、連結 ---------- */
+.markdown-rendered strong, .cm-strong { color: var(--text-normal); font-weight: 800; }
+.markdown-rendered a.internal-link {
+  text-decoration: none;
+  border-bottom: 1px dashed currentColor;
+}
+.markdown-rendered a.internal-link:hover { background: var(--ckc-soft); border-radius: 4px; }
+
+/* ---------- 表格 ---------- */
+.markdown-rendered table {
+  border-collapse: separate;
+  border-spacing: 0;
+  border: 1px solid var(--ckc-line);
+  border-radius: var(--ckc-radius);
+  overflow: hidden;
+  width: 100%;
+}
+.markdown-rendered th {
+  background: var(--ckc-soft);
+  font-weight: 700;
+  border: none;
+  border-bottom: 2px solid var(--ckc-accent);
+}
+.markdown-rendered td { border: none; border-top: 1px solid var(--ckc-line); }
+.markdown-rendered tbody tr:nth-child(even) { background: rgba(127, 127, 127, 0.05); }
+.markdown-rendered tbody tr:hover { background: var(--ckc-soft); }
+
+/* ---------- 行內程式碼與程式碼區塊 ---------- */
+.markdown-rendered :not(pre) > code, .cm-inline-code {
+  color: var(--text-normal) !important;
+  background: var(--ckc-soft) !important;
+  border-radius: 6px;
+  padding: 0.1em 0.4em;
+}
+.markdown-rendered pre {
+  border-radius: var(--ckc-radius);
+  border: 1px solid var(--ckc-line);
+  border-left: 4px solid var(--ckc-blue);
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.12);
+}
+
+/* ---------- 引用 ---------- */
+.markdown-rendered blockquote {
+  border-left: 4px solid var(--ckc-accent);
+  background: var(--ckc-soft);
+  border-radius: 0 var(--ckc-radius) var(--ckc-radius) 0;
+  padding: 0.6em 1em;
+}
+
+/* ---------- Callout（提示框、小測驗） ---------- */
+.callout {
+  border-radius: var(--ckc-radius);
+  border: 1px solid rgba(var(--callout-color), 0.35);
+  border-left: 5px solid rgb(var(--callout-color));
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.10);
+}
+.callout-title { font-weight: 700; }
+.callout[data-callout="question"] .callout-title::after { content: "　👆 點開看答案"; font-weight: 400; opacity: 0.6; font-size: 0.85em; }
+.callout.is-collapsed[data-callout="question"]:hover { transform: translateY(-1px); transition: transform .15s; }
+
+/* ---------- 圖片 ---------- */
+.markdown-rendered img:not([width]), .internal-embed.image-embed img {
+  display: block;
+  margin: 1em auto;
+  max-width: 100%;
+  border-radius: var(--ckc-radius);
+  box-shadow: 0 4px 18px rgba(0, 0, 0, 0.18);
+}
+
+/* ---------- 嵌入的筆記（新手教室嵌入概念頁） ---------- */
+.markdown-rendered .internal-embed.markdown-embed {
+  border: 1px solid var(--ckc-line);
+  border-left: 5px solid var(--ckc-blue);
+  border-radius: var(--ckc-radius);
+  padding: 0.4em 1.2em;
+  background: rgba(79, 143, 224, 0.05);
+}
+
+/* ---------- 標籤變成小膠囊 ---------- */
+a.tag, .cm-hashtag {
+  background: var(--ckc-soft) !important;
+  color: var(--ckc-accent) !important;
+  border: 1px solid rgba(79, 143, 224, 0.35);
+  border-radius: 999px;
+  padding: 0.05em 0.6em;
+}
+
+/* ---------- 分隔線 ---------- */
+.markdown-rendered hr {
+  border: none;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, var(--ckc-accent), transparent);
+  margin: 2em 0;
+}
+
+/* ---------- 待辦清單打勾 ---------- */
+.markdown-rendered .task-list-item.is-checked { color: var(--text-muted); text-decoration: line-through; }
+
+/* ---------- 左側檔案總管：資料夾圖示 ---------- */
+.nav-folder-title[data-path="content"] .nav-folder-title-content::before { content: "🌐 "; }
+.nav-folder-title[data-path="content/posts"] .nav-folder-title-content::before { content: "✍️ "; }
+.nav-folder-title[data-path="content/wiki"] .nav-folder-title-content::before { content: "📚 "; }
+.nav-folder-title[data-path="content/attachments"] .nav-folder-title-content::before { content: "🖼️ "; }
+.nav-folder-title[data-path="raw"] .nav-folder-title-content::before { content: "📝 "; }
+.nav-folder-title[data-path="匯出"] .nav-folder-title-content::before { content: "📄 "; }
+.nav-folder-title[data-path="private"] .nav-folder-title-content::before { content: "🔒 "; }
+.nav-folder-title[data-path="templates"] .nav-folder-title-content::before { content: "🧩 "; }
+.nav-file-title[data-path="00 從這裡開始.md"] .nav-file-title-content::before { content: "⭐ "; }
+
+/* 檔案總管：滑過去有底色、縮排線 */
+.nav-file-title, .nav-folder-title { border-radius: 8px; }
+.nav-file-title:hover, .nav-folder-title:hover { background: var(--ckc-soft); }
+.nav-file-title.is-active { background: var(--ckc-soft) !important; border-left: 3px solid var(--ckc-accent); }
+.nav-folder-children { border-left: 1px dashed var(--ckc-line); margin-left: 10px; }
+
+/* ---------- 分頁標題 ---------- */
+.workspace-tab-header.is-active .workspace-tab-header-inner-title { color: var(--ckc-accent); font-weight: 600; }

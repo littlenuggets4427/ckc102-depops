@@ -34,7 +34,7 @@ description: commit 是拍一張快照（產生節點），push 是把快照上�
 點兩下 `存節點並上傳.cmd` → 打一句說明 → Enter，自動完成 add、commit、push。push 之後 [[GitHub Actions]] 會自動更新網站。
 
 ## 相關概念
-[[Git]]・[[GitHub]]・[[GitHub Actions]]
+[[Git]]・[[Git 常用指令]]・[[GitHub]]・[[GitHub Actions]]
 
 ## 相關文章
 - [[從 Git 到自動部署：12-16 上課筆記]]
