@@ -19,6 +19,7 @@ description: 網工班 DevOps 課程的學習筆記與心得
 **版本控制**
 - [[Git]]：記錄每一次修改
 - [[Commit 與 Push]]：存節點、推上 GitHub
+- [[Branch 分支]]：開分支安全修改、用 PR 合併
 - [[GitHub]]：雲端倉庫
 - [[GitHub Actions]]：自動化機器人
 - [[GitHub Pages]]：免費網站
