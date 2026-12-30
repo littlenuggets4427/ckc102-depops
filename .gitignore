@@ -10,3 +10,18 @@ private/
 # 系統檔
 .DS_Store
 Thumbs.db
+
+# 只留在自己電腦，不上傳到公開的 GitHub（2026-12-30）
+# 原始筆記、履歷表（已經上傳過的 12-16、12-17 不受影響）
+raw/
+# 講義標示「請勿轉傳」的整理、課堂任務
+新手教室/24 *
+新手教室/25 *
+content/attachments/插圖 AWS 第*章.png
+content/attachments/插圖 Luanti *
+# 白板照片（可能拍到同學姓名）和講義截圖
+content/attachments/Pasted image 2026122*
+content/attachments/白板 12-28 *
+content/attachments/{25967D6A*
+content/attachments/{884D40F7*
+content/attachments/{4E3021CB*

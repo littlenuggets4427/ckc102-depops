@@ -24,12 +24,12 @@ description: 用簡單符號排版的寫法，檔名結尾是 .md。
 ## frontmatter（屬性）
 文章最上面用 `---` 包住的區域，寫標題、日期、標籤：
 ```yaml
----
-title: Docker 入門
-date: 2026-12-15
-tags:
-  - devops/docker
----
+---  # frontmatter 的開頭／結尾（三條減號）
+title: Docker 入門  # 文章標題
+date: 2026-12-15  # 日期
+tags:  # 標籤，底下一行一個
+  - devops/docker  # 「大類/小類」的寫法
+---  # frontmatter 的開頭／結尾（三條減號）
 ```
 
 ## 為什麼用 Markdown

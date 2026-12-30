@@ -47,7 +47,7 @@ git add -A                         # 全部的變動都加（新增、修改、�
 
 ### `git commit`：封箱、貼標籤
 ```powershell
-git commit -m "新增文章：Docker 入門"
+git commit -m "新增文章：Docker 入門"  # -m 後面是這次存檔的說明
 git commit -am "修正錯字"          # 已追蹤的檔案：add＋commit 一步完成（新檔案不行）
 ```
 - 產生一個**節點**，詳見 [[Commit 與 Push]]
@@ -55,7 +55,7 @@ git commit -am "修正錯字"          # 已追蹤的檔案：add＋commit 一�
 
 ### `git push`：寄出去
 ```powershell
-git push
+git push  # 把電腦上的節點推上 GitHub
 ```
 - 把電腦上多出來的節點傳到 [[GitHub]]，main 收到後 [[GitHub Actions]] 會自動部署
 - 出現 `rejected … fetch first`：GitHub 有你沒有的節點，先 `git pull --no-rebase --no-edit` 再 push

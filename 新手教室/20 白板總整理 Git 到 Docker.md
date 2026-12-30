@@ -45,8 +45,11 @@ git remote add origin https://github.com/帳號/專案.git   # 接上 GitHub
 
 `.gitignore`（不上傳 GitHub）和 `.dockerignore`（不送進映像檔）寫法一樣，一行一個：
 ```
+# 裝好的套件（很大，要用時再裝）
 node_modules
+# 建好的網站（會自己重建）
 public
+# 放密碼的設定檔，絕對不能外流
 .env
 ```
 
@@ -66,7 +69,7 @@ git add .                        # 放進暫存區
 git commit -m "新增功能"          # 存成一個節點
 git push -u origin add-feature   # 把分支推上 GitHub → 到網頁發 PR
 # PR 在 GitHub 合併之後：
-git switch main
+git switch main  # 切回 main 分支
 git pull                         # 拿回合併後的 main
 git branch -d add-feature        # 刪掉用完的分支
 ```
@@ -88,15 +91,15 @@ git branch -d add-feature        # 刪掉用完的分支
 
 ```yaml
 # .github/workflows/deploy.yml 的重點（完整版見 19）
-permissions:
+permissions:  # 權限清單：這個 workflow 可以做哪些事
   packages: write                      # 允許推映像檔
-jobs:
-  build:
-    steps:
-      - uses: actions/checkout@v7
-      - run: echo "${{ secrets.GITHUB_TOKEN }}" | docker login ghcr.io -u ${{ github.actor }} --password-stdin
-      - run: docker build -t ghcr.io/帳號/專案:latest .
-      - run: docker push ghcr.io/帳號/專案:latest
+jobs:  # 工作清單，可以有好幾個
+  build:  # 第一個工作的名字（自己取）
+    steps:  # 由上往下依序做的步驟，一個 - 就是一步
+      - uses: actions/checkout@v7  # 把 repo 的檔案下載到這台雲端電腦
+      - run: echo "${{ secrets.GITHUB_TOKEN }}" | docker login ghcr.io -u ${{ github.actor }} --password-stdin  # 登入 GHCR：密碼用 GitHub 自動產生的 token
+      - run: docker build -t ghcr.io/帳號/專案:latest .  # 照 Dockerfile 做映像檔並取名
+      - run: docker push ghcr.io/帳號/專案:latest  # 推到 GHCR
 ```
 
 ### 🔑 身份認證：Secrets / Action variable
@@ -120,11 +123,17 @@ jobs:
 | 執行程式碼 | `CMD` | `CMD ["npx","quartz","build","--serve"]` | **每次開容器時**跑 |
 
 ```dockerfile
+# 基底：Node 22 精簡版
 FROM node:22-slim
+# 之後的指令都在這個資料夾裡做（沒有就自動建）
 WORKDIR /usr/src/app
+# 先只複製套件清單和設定（沒改就能吃快取）
 COPY package.json package-lock.json .npmrc ./
+# 照 lock 檔嚴格安裝套件
 RUN npm ci
+# 把整個專案複製進去（.dockerignore 列的不會進來）
 COPY . .
+# 每次開容器時執行：建置網站並開預覽伺服器
 CMD ["npx", "quartz", "build", "--serve"]
 ```
 
@@ -146,11 +155,11 @@ docker images                                       # 看做出來的映像檔
 
 ```bash
 # 推上去（通常是 Actions 自動做）
-docker login ghcr.io
-docker push ghcr.io/littlenuggets4427/study-blog:latest
+docker login ghcr.io  # 登入 GHCR（會問帳號和 token）
+docker push ghcr.io/littlenuggets4427/study-blog:latest  # 把映像檔推上 GHCR，名字要跟 build 時一樣
 
 # 主機拉下來
-docker pull ghcr.io/littlenuggets4427/study-blog:latest
+docker pull ghcr.io/littlenuggets4427/study-blog:latest  # 從 GHCR 把映像檔拉下來
 ```
 
 | 倉庫 | 映像檔名字長這樣 | 登入 |
@@ -169,6 +178,10 @@ docker pull ghcr.io/littlenuggets4427/study-blog:latest
 ### ▶️ 運行：兩種映射
 ```bash
 # 在主機（這門課是 Codespace）
+# -d：背景跑　--name web：取名 web
+# -p 8080:80：Port 映射，主機 8080 → 容器 80
+# -v …：資料映射，把 site 資料夾掛到 nginx 放網頁的地方
+# nginx：用哪個映像檔（\ 代表指令還沒完，接下一行）
 docker run -d --name web \
   -p 8080:80 \
   -v "$PWD/site":/usr/share/nginx/html \
@@ -199,14 +212,14 @@ docker rm web       # 刪：要先 stop，或用 docker rm -f web 直接刪
 網站＋資料庫這種**好幾個容器**的專案，一個一個 `docker run` 太麻煩。寫一份 `docker-compose.yml` 把全部定義好：
 
 ```yaml
-services:
-  web:
-    build: .
-    ports:
-      - "8080:80"
-  db:
-    image: mysql:8
-    environment:
+services:  # 底下列出每個容器（服務）
+  web:  # 服務名字（自己取）
+    build: .  # 不用現成映像檔，用這個資料夾的 Dockerfile 自己做
+    ports:  # Port 映射（= -p）
+      - "8080:80"  # 主機 8080 → 容器 80
+  db:  # 第二個服務：資料庫
+    image: mysql:8  # MySQL 8 的映像檔
+    environment:  # 環境設定
       MYSQL_ROOT_PASSWORD: ${DB_PASSWORD}   # 密碼從 .env 讀，不寫死
 ```
 
@@ -263,4 +276,4 @@ docker compose down       # 全部關掉並刪除
 > 專案有好幾個容器（例如網站＋資料庫）要一起開、一起關的時候。
 
 ---
-上一篇 ← [[19 Docker lab 從 Actions 到主機上線]]｜回 [[00 新手教室目錄|目錄]]
+上一篇 ← [[19 Docker lab 從 Actions 到主機上線]]｜下一篇 → [[21 Dockerfile、compose、Actions 誰負責什麼]]｜回 [[00 新手教室目錄|目錄]]

@@ -58,14 +58,14 @@ PR 存在的意義：**合併之前先讓別人檢查**，避免把錯的東西�
 ### 3. 每個人：clone 到自己電腦
 ```powershell
 cd C:\
-git clone https://github.com/擁有者/repo名稱.git
-cd repo名稱
+git clone https://github.com/擁有者/repo名稱.git  # 把 GitHub 上的 repo 整個下載到電腦
+cd repo名稱  # 進到剛下載的資料夾
 ```
 clone 會把整個 repo 下載下來，並自動設好 `origin` 指向 GitHub。
 
 ### 4. 每個人：先開分支，再改檔案
 ```powershell
-git switch main
+git switch main  # 切回 main 分支
 git pull                      # 先拿到最新版
 git switch -c add-自己的暱稱   # 開自己的分支（用英文或拼音，例如 add-jj）
 ```
@@ -75,8 +75,8 @@ git switch -c add-自己的暱稱   # 開自己的分支（用英文或拼音，
 ### 5. 改檔、存節點、推上去
 ```powershell
 notepad 名錄.md               # 加上自己那一行
-git add 名錄.md
-git commit -m "加入名錄：jj"
+git add 名錄.md  # 把名錄.md 放進暫存區
+git commit -m "加入名錄：jj"  # 存成一個節點，-m 是說明
 git push -u origin add-jj     # 第一次推這條分支要加 -u origin
 ```
 push 成功時，終端機會印出一個建立 PR 的網址。
@@ -111,9 +111,9 @@ PR 頁面 → **Files changed** → 右上 **Review changes**，三選一：
 - 審查通過 → **Merge pull request → Confirm merge → Delete branch**
 - 每個人回到自己電腦同步：
 ```powershell
-git switch main
-git pull
-git branch -d add-jj
+git switch main  # 切回 main 分支
+git pull  # 把 GitHub 上最新的拿回來並合併（= fetch + merge）
+git branch -d add-jj  # 刪掉用完的分支，-d = delete
 ```
 
 ## PR 頁面上有什麼
@@ -140,6 +140,13 @@ git branch -d add-jj
 我那一行
 >>>>>>> main
 ```
+
+| 標記 | 意思 |
+|---|---|
+| `<<<<<<< 名字` | 衝突開始，下面是**這個名字那一邊**的內容 |
+| `=======` | 分隔線，下面是**另一邊**的內容 |
+| `>>>>>>> 名字` | 衝突結束，後面是另一邊的名字 |
+
 3. 決定要留什麼（名錄這種情況通常**兩行都留**），刪掉 `<<<<<<<`、`=======`、`>>>>>>>` 三行標記
 4. **Mark as resolved → Commit merge**
 5. 回 PR 頁面看到 **No conflicts with base branch**，再審查、合併
@@ -166,4 +173,5 @@ git branch -d add-jj
 [[Branch 分支]]・[[Git 常用指令]]・[[GitHub]]・[[Commit 與 Push]]
 
 ## 相關文章
+- [[AI Agent 協作、Trivy、CloudFormation：12-28 上課筆記]]
 - [[從 Git 到自動部署：12-16 上課筆記]]

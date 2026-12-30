@@ -41,26 +41,41 @@ tags: [新手教室, devops/docker, devops/ci-cd]
 ### 第 1 步：新增 `.dockerignore`（根目錄）
 不要送給 Docker 的東西，寫法跟 `.gitignore` 一樣。
 ```
+# 裝好的套件（很大，要用時再裝）
 node_modules
+# 建好的網站（會自己重建）
 public
+# Git 的版本紀錄
 .git
+# 本機裝外掛的資料夾
 .quartz
+# Quartz 的暫存
 .quartz-cache
 ```
 
 ### 第 2 步：新增 `Dockerfile.site`（根目錄）
 兩段式建置：第一段用 Node 建網站，第二段只把網頁放進小小的 nginx。
 ```dockerfile
+# 第一段：用 Node 22 精簡版當基底，這一段取名 build
 FROM node:22-slim AS build
+# 裝 git（裝外掛要用），裝完清掉暫存檔讓映像檔小一點
 RUN apt-get update && apt-get install -y git && rm -rf /var/lib/apt/lists/*
+# 之後的指令都在這個資料夾裡做（沒有就自動建）
 WORKDIR /usr/src/app
+# 先只複製套件清單和設定（沒改就能吃快取）
 COPY package.json package-lock.json .npmrc ./
+# 照 lock 檔嚴格安裝套件
 RUN npm ci
+# 把整個專案複製進去（.dockerignore 列的不會進來）
 COPY . .
+# 裝外掛，再把文章建成網站（放進 public）
 RUN npx quartz plugin install && npx quartz build
 
+# 第二段：換成很小的 nginx，最後的映像檔只留這一段
 FROM nginx:alpine
+# 從第一段只拿建好的網頁，放進 nginx 的網頁資料夾
 COPY --from=build /usr/src/app/public /usr/share/nginx/html
+# 標明映像檔屬於哪個 repo，GHCR 才讓 Actions 推送
 LABEL org.opencontainers.image.source=https://github.com/littlenuggets4427/study-blog
 ```
 | 這一行 | 為什麼 |
@@ -72,77 +87,77 @@ LABEL org.opencontainers.image.source=https://github.com/littlenuggets4427/study
 ### 第 3 步：先在 Codespace 試建、試跑
 在 **Codespace 終端機**：
 ```bash
-docker build -f Dockerfile.site -t study-blog:test .
-docker run -d --name test -p 8080:80 study-blog:test
+docker build -f Dockerfile.site -t study-blog:test .  # -f 用 Dockerfile.site；-t 取名 study-blog:test；. 用目前資料夾當材料
+docker run -d --name test -p 8080:80 study-blog:test  # -d 背景跑；--name 取名 test；-p 主機 8080 → 容器 80
 ```
 連接埠分頁 → 8080 → 🌐 打開，看到部落格就代表 Dockerfile 沒問題。收掉：
 ```bash
-docker rm -f test
+docker rm -f test  # 刪掉 test 容器，-f 在跑也直接刪
 ```
 
 ### 第 4 步：改 `.github/workflows/deploy.yml`
 **最不會出錯的改法：Ctrl+A 全選 → Delete → 在第 1 行開頭貼上完整內容 → Ctrl+S。**
 ```yaml
-name: Deploy Quartz site to GitHub Pages
+name: Deploy Quartz site to GitHub Pages  # workflow 的名字，Actions 頁面會顯示
 
-on:
-  push:
-    branches:
-      - main
+on:  # 什麼時候要跑
+  push:  # 有人 push 的時候
+    branches:  # 限定哪些分支
+      - main  # 只有推到 main 才跑
 
-permissions:
-  contents: read
-  pages: write
-  id-token: write
-  packages: write
+permissions:  # 權限清單：這個 workflow 可以做哪些事
+  contents: read  # 可以讀 repo 的檔案（checkout 要用）
+  pages: write  # 可以發佈到 GitHub Pages
+  id-token: write  # 部署 Pages 需要的身分證明
+  packages: write  # 可以把映像檔推到 GHCR
 
-concurrency:
-  group: "pages"
-  cancel-in-progress: false
+concurrency:  # 同時有好幾次執行時怎麼處理
+  group: "pages"  # 同一組的排隊跑，不會同時部署
+  cancel-in-progress: false  # 新的來了也不取消正在跑的那次
 
-jobs:
-  build:
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v7
-      - name: 登入 GHCR
-        run: echo "${{ secrets.GITHUB_TOKEN }}" | docker login ghcr.io -u ${{ github.actor }} --password-stdin
-      - name: 用 Docker 建置映像檔
-        run: docker build -f Dockerfile.site -t ghcr.io/littlenuggets4427/study-blog:latest .
-      - name: 推送映像檔到 GHCR
-        run: docker push ghcr.io/littlenuggets4427/study-blog:latest
-      - name: 從映像檔取出網頁給 GitHub Pages
-        run: |
-          docker create --name tmp ghcr.io/littlenuggets4427/study-blog:latest
-          docker cp tmp:/usr/share/nginx/html ./public
-          docker rm tmp
-      - name: Upload artifact
-        uses: actions/upload-pages-artifact@v5
-        with:
-          path: public
+jobs:  # 工作清單，可以有好幾個
+  build:  # 第一個工作的名字（自己取）
+    runs-on: ubuntu-latest  # 借一台 GitHub 的雲端 Linux 電腦（裡面有 Docker）
+    steps:  # 由上往下依序做的步驟，一個 - 就是一步
+      - uses: actions/checkout@v7  # 把 repo 的檔案下載到這台雲端電腦
+      - name: 登入 GHCR  # 步驟名字，只是給人看的
+        run: echo "${{ secrets.GITHUB_TOKEN }}" | docker login ghcr.io -u ${{ github.actor }} --password-stdin  # 登入 GHCR：密碼用 GitHub 自動產生的 token，不會印在紀錄上
+      - name: 用 Docker 建置映像檔  # 步驟名字，只是給人看的
+        run: docker build -f Dockerfile.site -t ghcr.io/littlenuggets4427/study-blog:latest .  # 照 Dockerfile.site 做映像檔，名字開頭寫倉庫位址
+      - name: 推送映像檔到 GHCR  # 步驟名字，只是給人看的
+        run: docker push ghcr.io/littlenuggets4427/study-blog:latest  # 推到 GHCR
+      - name: 從映像檔取出網頁給 GitHub Pages  # 步驟名字，只是給人看的
+        run: |  # 下面多行都是要在終端機跑的指令
+          docker create --name tmp ghcr.io/littlenuggets4427/study-blog:latest  # 用映像檔建一個不啟動的暫時容器 tmp
+          docker cp tmp:/usr/share/nginx/html ./public  # 把容器裡的網頁複製出來，放到 public
+          docker rm tmp  # 用完把暫時容器刪掉
+      - name: Upload artifact  # 步驟：上傳成品
+        uses: actions/upload-pages-artifact@v5  # 把資料夾打包上傳，給 deploy 用
+        with:  # 給這個工具的設定
+          path: public  # 要上傳的資料夾
 
-  test:
-    needs: build
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v7
-      - name: 每篇都要有 title 和 date
-        run: |
-          find content -name '*.md' | while read -r f; do
-            grep -q '^title:' "$f" || { echo "缺 title：$f"; exit 1; }
-            grep -q '^date:' "$f" || { echo "缺 date：$f"; exit 1; }
-          done
+  test:  # 第二個工作：測試
+    needs: build  # build 成功才跑
+    runs-on: ubuntu-latest  # 借一台 GitHub 的雲端 Linux 電腦（裡面有 Docker）
+    steps:  # 由上往下依序做的步驟，一個 - 就是一步
+      - uses: actions/checkout@v7  # 把 repo 的檔案下載到這台雲端電腦
+      - name: 每篇都要有 title 和 date  # 步驟名字，只是給人看的
+        run: |  # 下面多行都是要在終端機跑的指令
+          find content -name '*.md' | while read -r f; do  # 找出 content 裡所有 .md，一篇一篇檢查
+            grep -q '^title:' "$f" || { echo "缺 title：$f"; exit 1; }  # 沒有 title: 就印出是哪篇，並讓這關失敗
+            grep -q '^date:' "$f" || { echo "缺 date：$f"; exit 1; }  # 沒有 date: 也一樣
+          done  # 迴圈結束
 
-  deploy:
+  deploy:  # 第三個工作：部署
     needs: test # 原本是 build
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
-    runs-on: ubuntu-latest
-    steps:
-      - name: Deploy to GitHub Pages
-        id: deployment
-        uses: actions/deploy-pages@v5
+    environment:  # 環境設定
+      name: github-pages  # 部署到 GitHub Pages 這個環境
+      url: ${{ steps.deployment.outputs.page_url }}  # 部署完的網址，Actions 頁面會顯示
+    runs-on: ubuntu-latest  # 借一台 GitHub 的雲端 Linux 電腦（裡面有 Docker）
+    steps:  # 由上往下依序做的步驟，一個 - 就是一步
+      - name: Deploy to GitHub Pages  # 步驟：發佈到 Pages
+        id: deployment  # 幫這步取代號，上面的 url 會用到
+        uses: actions/deploy-pages@v5  # 官方的部署工具
 ```
 | 改了什麼 | 意思 |
 |---|---|
@@ -155,9 +170,9 @@ jobs:
 ### 第 5 步：commit、push
 在 **Codespace 終端機**：
 ```bash
-git add .dockerignore Dockerfile.site .github/workflows/deploy.yml
-git commit -m "build 改用 Docker 建置映像檔"
-git push
+git add .dockerignore Dockerfile.site .github/workflows/deploy.yml  # 只把這三個檔放進暫存區
+git commit -m "build 改用 Docker 建置映像檔"  # 存成節點
+git push  # 把電腦上的節點推上 GitHub
 ```
 
 ### 第 6 步：看 Actions
@@ -178,9 +193,9 @@ GitHub 頭像 → Your profile → **Packages** → study-blog → **Package set
 ### 第 8 步：主機把映像檔開成 container
 在 **Codespace 終端機**（這裡 Codespace 就是主機）：
 ```bash
-docker pull ghcr.io/littlenuggets4427/study-blog:latest
-docker run -d --name web -p 8080:80 ghcr.io/littlenuggets4427/study-blog:latest
-docker ps
+docker pull ghcr.io/littlenuggets4427/study-blog:latest  # 從 GHCR 把映像檔拉下來
+docker run -d --name web -p 8080:80 ghcr.io/littlenuggets4427/study-blog:latest  # 用拉下來的映像檔開容器：背景跑、取名 web、主機 8080 → 容器 80
+docker ps  # 看正在跑的容器（加 -a 連停掉的也看）
 ```
 看到 web 是 **Up**、PORTS 是 **8080->80**。主機完全沒有 build，拉下來就跑。
 

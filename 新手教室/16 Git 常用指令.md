@@ -11,7 +11,7 @@ tags: [新手教室]
 在 PowerShell，先 `cd` 到 vault 資料夾：
 
 ```powershell
-cd "C:\Users\TMP-214\Documents\CLAUDE\CKC102 Depops"
+cd "C:\Users\TMP-214\Documents\CLAUDE\CKC102 Depops"  # 切到筆記資料夾（路徑有空格要加引號）
 ```
 
 | 步驟  | 指令                     | 你會看到                           |

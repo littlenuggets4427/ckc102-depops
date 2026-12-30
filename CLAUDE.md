@@ -33,7 +33,7 @@ draft: false           # true 就不會發佈
 
 - 一律小寫英文或中文，多個字用 `-` 連接，例如 `devops/ci-cd`。
 - 大類固定：`devops`、`network`、`linux`、`cloud`、`工具`、`學習筆記`、`心得`。新增大類前先問我。
-- 目前使用中的標籤：`devops/概念`、`devops/git`、`devops/github`、`devops/docker`、`devops/ci-cd`、`工具/obsidian`、`工具/部落格`、`network/cisco`、`wiki`（概念頁）、`新手教室`、`學習筆記`。
+- 目前使用中的標籤：`devops/概念`、`devops/git`、`devops/github`、`devops/docker`、`devops/ci-cd`、`工具/obsidian`、`工具/部落格`、`network/cisco`、`cloud/aws`、`wiki`（概念頁）、`新手教室`、`學習筆記`。
 - 每篇 2～5 個標籤。發現同義標籤（例如 `k8s` 和 `kubernetes`）要統一，並在 log.md 記錄。
 
 ## 連結規則

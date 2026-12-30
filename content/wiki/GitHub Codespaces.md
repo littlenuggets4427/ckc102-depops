@@ -11,15 +11,15 @@ description: GitHub 在雲端開給你的一台 Linux 開發電腦，用瀏覽�
 學校的電腦教室：不用自己買電腦、裝軟體，走進去坐下就能用，而且每台設定都一樣。用完要「登出」，不然一直佔著位子（用掉免費時數）。
 
 ## 重點
-| 項目 | 說明 |
-|---|---|
-| 怎麼開 | repo 頁面 → **Code → Codespaces → Create codespace** |
-| 長什麼樣 | 瀏覽器裡的 VS Code，網址像 `名字-xxxx.github.dev` |
-| 裡面有什麼 | Linux、終端機、Git、Docker、Node |
-| 連接埠 | 程式開了 port（例如 8080），「連接埠」分頁會自動轉送一個網址 |
-| 可見度 | Private：只有自己登入後看得到；Public：拿到網址的任何人都看得到 |
-| 自動停止 | 閒置一段時間會自動停止；檔案還在，容器要再 `docker start` |
-| 費用 | 個人帳號每月有免費時數，用完記得到 github.com/codespaces 停止 |
+| 項目    | 說明                                                 |
+| ----- | -------------------------------------------------- |
+| 怎麼開   | repo 頁面 → **Code → Codespaces → Create codespace** |
+| 長什麼樣  | 瀏覽器裡的 VS Code，網址像 `名字-xxxx.github.dev`             |
+| 裡面有什麼 | Linux、終端機、Git、Docker、Node                          |
+| 連接埠   | 程式開了 port（例如 8080），「連接埠」分頁會自動轉送一個網址                |
+| 可見度   | Private：只有自己登入後看得到；Public：拿到網址的任何人都看得到             |
+| 自動停止  | 閒置一段時間會自動停止；檔案還在，容器要再 `docker start`               |
+| 費用    | 個人帳號每月有免費時數，用完記得到 github.com/codespaces 停止         |
 
 ## 跟自己電腦的差別
 - 指令打在 Codespace 的終端機（Linux），**不是**自己電腦的 PowerShell。
